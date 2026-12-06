@@ -18,8 +18,8 @@ sibling token-verdict-mcp package implements:
    `PAYMENT-SIGNATURE` header (base64 JSON). The service's facilitator
    (PayAI) verifies and settles USDC on Base server-side.
 
-Each route has its OWN spend guard: grade is capped at 100000 units
-($0.10) and fix at 500000 units ($0.50) by default, so neither route
+Each route has its OWN spend guard: grade is capped at 30000 units
+($0.03) and fix at 100000 units ($0.10) by default, so neither route
 can ever be signed above its own known price.
 
 The signer is ALWAYS supplied by whoever runs this package, from their
@@ -46,12 +46,13 @@ DEFAULT_BASE_URL = "https://list-smith-production.up.railway.app"
 GRADE_PATH = "/v1/grade"
 FIX_PATH = "/v1/fix"
 BASE_NETWORK = "eip155:8453"
-# Per-route spend guards: grade costs 100000 units ($0.10), fix costs
-# 500000 units ($0.50). Refuse to sign for anything above the route's
+# Per-route spend guards (refreshed 2026-12-05 against the live
+# fleet registry): grade costs 30000 units ($0.03), fix costs 100000
+# units ($0.10). Refuse to sign for anything above the route's
 # configured cap (default: exactly the known price), so a hostile or
 # misconfigured endpoint cannot drain more per call.
-DEFAULT_GRADE_MAX_AMOUNT_UNITS = 100_000
-DEFAULT_FIX_MAX_AMOUNT_UNITS = 500_000
+DEFAULT_GRADE_MAX_AMOUNT_UNITS = 30_000
+DEFAULT_FIX_MAX_AMOUNT_UNITS = 100_000
 
 TRANSFER_WITH_AUTHORIZATION_TYPES = {
     "TransferWithAuthorization": [
@@ -98,7 +99,7 @@ class PaymentRequiredError(Exception):
             "accepts": self.challenge.get("accepts"),
             "extensions": self.challenge.get("extensions"),
             "hint": (
-                "ListSmith costs $0.10 USDC per grade and $0.50 USDC per "
+                "ListSmith costs $0.03 USDC per grade and $0.10 USDC per "
                 "fix on Base (x402). Configure AGENT_PRIVATE_KEY or "
                 "AGENT_KEY_FILE with an EVM wallet holding USDC on Base "
                 "and the call will be paid automatically, or settle this "
@@ -269,7 +270,7 @@ class ListSmithClient:
         self.last_receipt: dict | None = None
 
     def get_grade(self, resource_url: str, sample_output: Any = None) -> dict:
-        """POST /v1/grade ($0.10), paying the 402 challenge when a signer
+        """POST /v1/grade ($0.03), paying the 402 challenge when a signer
         is configured. Returns the grade JSON (see schemas.py)."""
         body: dict[str, Any] = {"resource_url": resource_url}
         if sample_output is not None:
@@ -283,7 +284,7 @@ class ListSmithClient:
         name: str | None = None,
         category: str | None = None,
     ) -> dict:
-        """POST /v1/fix ($0.50), paying the 402 challenge when a signer
+        """POST /v1/fix ($0.10), paying the 402 challenge when a signer
         is configured. Returns the repair JSON (see schemas.py)."""
         body: dict[str, Any] = {
             "resource_url": resource_url,

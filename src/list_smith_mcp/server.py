@@ -16,10 +16,10 @@ Configuration is entirely from the environment of whoever runs it:
                         (default: production).
     LIST_SMITH_GRADE_MAX_AMOUNT_UNITS
                         Spend guard for /v1/grade, in USDC micro-units
-                        (default 100000 = $0.10, the known price).
+                        (default 30000 = $0.03, the known price).
     LIST_SMITH_FIX_MAX_AMOUNT_UNITS
                         Spend guard for /v1/fix, in USDC micro-units
-                        (default 500000 = $0.50, the known price).
+                        (default 100000 = $0.10, the known price).
 
 With no signer configured the tools never pay: they return the parsed
 402 challenge as a structured error so the calling agent can see the
@@ -101,7 +101,7 @@ def run_fix(
 # published metadata and writes nothing anywhere — so readOnly holds,
 # destructive does not, and judged by server-side effect the call is
 # idempotent (no record or mutation accrues; each call does settle its
-# own $0.10 x402 charge, a payment, not a state change). openWorld:
+# own $0.03 x402 charge, a payment, not a state change). openWorld:
 # the tool fetches documents from the target's external host.
 @mcp.tool(
     annotations=ToolAnnotations(
@@ -114,7 +114,7 @@ def run_fix(
 def list_grade(resource_url: str, sample_output: Any = None) -> dict[str, Any]:
     """Grade one x402 route's Bazaar discovery metadata.
 
-    Calls ListSmith POST /v1/grade ($0.10 USDC on Base via x402).
+    Calls ListSmith POST /v1/grade ($0.03 USDC on Base via x402).
     Returns SDK validation verdicts, a schema-quality score, itemized
     defects with severities, and a 0-100 grade. Diagnosis only — no
     repaired content. Use list_fix when you want the repair.
@@ -134,7 +134,7 @@ def list_grade(resource_url: str, sample_output: Any = None) -> dict[str, Any]:
 # anywhere: readOnly holds, destructive does not, and judged by
 # server-side effect the call is idempotent (no state is written to
 # the target or persisted per call; each call does settle its own
-# $0.50 x402 charge, a payment, not a state change). openWorld: the
+# $0.10 x402 charge, a payment, not a state change). openWorld: the
 # tool reads the target's published metadata from its external host.
 @mcp.tool(
     annotations=ToolAnnotations(
@@ -152,7 +152,7 @@ def list_fix(
 ) -> dict[str, Any]:
     """Repair one x402 route's Bazaar discovery metadata.
 
-    Calls ListSmith POST /v1/fix ($0.50 USDC on Base via x402).
+    Calls ListSmith POST /v1/fix ($0.10 USDC on Base via x402).
     Returns a complete repaired discovery package — a full output
     schema inferred from your sample, a sub-500-char description with
     a use-when sentence, OpenAPI and well-known snippets, and paste-in

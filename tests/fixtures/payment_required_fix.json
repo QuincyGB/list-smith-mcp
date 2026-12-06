@@ -20,7 +20,7 @@
       "scheme": "exact",
       "network": "eip155:8453",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-      "amount": "500000",
+      "amount": "100000",
       "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
       "maxTimeoutSeconds": 300,
       "extra": {
@@ -251,7 +251,7 @@
                   {
                     "scheme": "exact",
                     "network": "eip155:8453",
-                    "amount": "20000",
+                    "amount": "100000",
                     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                     "payTo": "0x1111111111111111111111111111111111111111",
                     "maxTimeoutSeconds": 300

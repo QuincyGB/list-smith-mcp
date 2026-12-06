@@ -11,10 +11,10 @@ exposes **ListSmith** as native tools for any MCP host — Claude
 Desktop, Cursor, or your own agent runtime.
 
 ListSmith grades and repairs the Bazaar discovery metadata of x402
-services. **`/v1/grade`** ($0.10) itemizes what is broken in a route's
+services. **`/v1/grade`** ($0.03) itemizes what is broken in a route's
 discovery metadata — hollow schemas, failed SDK validation,
 over-500-char descriptions, wrong asset addresses. **`/v1/fix`**
-($0.50) returns a repaired, validator-passed discovery package inferred
+($0.10) returns a repaired, validator-passed discovery package inferred
 from one real sample output. Both are paid in USDC on Base via the
 [x402 protocol](https://x402.org) — no accounts, no API keys; the
 payment is the authentication.
@@ -70,8 +70,8 @@ package, and the package author never sees your key.
 | `AGENT_PRIVATE_KEY` | for paid calls | EVM private key (`0x...`) of a wallet holding USDC on Base. Used locally to sign the x402 EIP-3009 authorization. |
 | `AGENT_KEY_FILE` | alternative | Path to a file containing that key. |
 | `LIST_SMITH_URL` | no | Service base URL override (default: production). |
-| `LIST_SMITH_GRADE_MAX_AMOUNT_UNITS` | no | Spend guard for `/v1/grade` in USDC micro-units (default `100000` = $0.10, the known price). |
-| `LIST_SMITH_FIX_MAX_AMOUNT_UNITS` | no | Spend guard for `/v1/fix` in USDC micro-units (default `500000` = $0.50, the known price). |
+| `LIST_SMITH_GRADE_MAX_AMOUNT_UNITS` | no | Spend guard for `/v1/grade` in USDC micro-units (default `30000` = $0.03, the known price). |
+| `LIST_SMITH_FIX_MAX_AMOUNT_UNITS` | no | Spend guard for `/v1/fix` in USDC micro-units (default `100000` = $0.10, the known price). |
 
 Each route is capped at its own price — the client refuses to sign
 anything above the route's guard. **Without a signer configured the
