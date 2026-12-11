@@ -19,7 +19,7 @@ from list_smith_mcp.server import mcp, run_fix, run_grade
 FIXTURES = Path(__file__).parent / "fixtures"
 GRADE = json.loads((FIXTURES / "grade_example.json").read_text())
 FIX = json.loads((FIXTURES / "fix_example.json").read_text())
-TARGET = "https://token-verdict-production.up.railway.app/v1/verdict"
+TARGET = "https://token-verdict.verdictrow.com/v1/verdict"
 
 
 def test_tools_registered_with_real_input_schemas():

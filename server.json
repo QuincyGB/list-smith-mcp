@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "description": "MCP server for ListSmith — x402 listing grades ($0.10) and repairs ($0.50) on Base",
+  "description": "MCP server for ListSmith \u2014 x402 listing grades ($0.03) and repairs ($0.10) on Base",
   "name": "io.github.QuincyGB/list-smith-mcp",
   "packages": [
     {
@@ -27,16 +27,16 @@
           "name": "LIST_SMITH_URL"
         },
         {
-          "default": "100000",
-          "description": "Spend guard per grade call in USDC micro-units (default 100000 = $0.10, the known price). The client refuses to sign anything priced above it.",
+          "default": "30000",
+          "description": "Spend guard per grade call in USDC micro-units (default 30000 = $0.03, the live price). The client refuses to sign anything priced above it.",
           "format": "number",
           "isRequired": false,
           "isSecret": false,
           "name": "LIST_SMITH_GRADE_MAX_AMOUNT_UNITS"
         },
         {
-          "default": "500000",
-          "description": "Spend guard per fix call in USDC micro-units (default 500000 = $0.50, the known price). The client refuses to sign anything priced above it.",
+          "default": "100000",
+          "description": "Spend guard per fix call in USDC micro-units (default 100000 = $0.10, the live price). The client refuses to sign anything priced above it.",
           "format": "number",
           "isRequired": false,
           "isSecret": false,
@@ -48,7 +48,7 @@
       "transport": {
         "type": "stdio"
       },
-      "version": "0.1.4"
+      "version": "0.1.5"
     }
   ],
   "repository": {
@@ -56,5 +56,5 @@
     "url": "https://github.com/QuincyGB/list-smith-mcp"
   },
   "title": "ListSmith",
-  "version": "0.1.4"
+  "version": "0.1.5"
 }

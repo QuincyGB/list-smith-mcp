@@ -1,5 +1,5 @@
 {
-  "resource_url": "https://token-verdict-production.up.railway.app/v1/verdict",
+  "resource_url": "https://token-verdict.verdictrow.com/v1/verdict",
   "graded_at": "2026-10-23T15:30:00Z",
   "ok": true,
   "failure": null,

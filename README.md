@@ -154,6 +154,6 @@ recover to the signer address, for both routes.
   only to sign payment authorizations locally. It is never transmitted —
   the x402 payload contains a signature, not a key.
 - The per-route spend guards cap any single call at the configured
-  amounts (defaults: exactly the $0.10 grade and $0.50 fix prices).
+  amounts (defaults: exactly the $0.03 grade and $0.10 fix prices).
 - Run this with a dedicated agent wallet holding only working funds,
   the same way you would fund any agent.

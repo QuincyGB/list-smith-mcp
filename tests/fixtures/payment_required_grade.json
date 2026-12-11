@@ -2,7 +2,7 @@
   "x402Version": 2,
   "error": "Payment required",
   "resource": {
-    "url": "http://list-smith-production.up.railway.app/v1/grade",
+    "url": "http://list-smith.verdictrow.com/v1/grade",
     "description": "Grade one x402 route's Bazaar discovery metadata. Returns the diagnosis only: both x402 SDK validator verdicts, the schema-quality score, itemized defects with severities (hollow output schemas, over-500-char descriptions, wrong asset addresses, failed validation), and a 0-100 grade. Use this when you operate an x402 route and want to know exactly what is broken before paying for the repair.",
     "mimeType": "application/json",
     "serviceName": "list-smith",
@@ -21,7 +21,7 @@
       "network": "eip155:8453",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
       "amount": "30000",
-      "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+      "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
       "maxTimeoutSeconds": 300,
       "extra": {
         "name": "USD Coin",

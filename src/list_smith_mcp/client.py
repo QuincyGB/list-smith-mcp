@@ -42,7 +42,7 @@ import httpx
 from eth_account import Account
 from eth_account.signers.local import LocalAccount
 
-DEFAULT_BASE_URL = "https://list-smith-production.up.railway.app"
+DEFAULT_BASE_URL = "https://list-smith.verdictrow.com"
 GRADE_PATH = "/v1/grade"
 FIX_PATH = "/v1/fix"
 BASE_NETWORK = "eip155:8453"
